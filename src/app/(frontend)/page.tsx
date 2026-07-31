@@ -11,7 +11,14 @@ export default async function HomePage() {
   const headers = await getHeaders()
   const payloadConfig = await config
   const payload = await getPayload({ config: payloadConfig })
-  const { user } = await payload.auth({ headers })
+
+  let user: Awaited<ReturnType<typeof payload.auth>>['user'] = null
+
+  try {
+    ;({ user } = await payload.auth({ headers }))
+  } catch (error) {
+    console.error('Failed to resolve the authenticated user', error)
+  }
 
   const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
 
