@@ -15,7 +15,8 @@
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --no-experimental-strip-types\" pnpm exec playwright test",
-    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
+    "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
+    "test:int:coverage": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts --coverage"
   },
   "dependencies": {
     "@payloadcms/db-sqlite": "3.53.0",
@@ -28,6 +29,7 @@
     "next": "15.4.4",
     "payload": "3.53.0",
     "react": "19.1.0",
+    "react-dom": "19.1.0",
     "sharp": "0.34.2"
   },
   "devDependencies": {
@@ -37,6 +39,7 @@
     "@types/react": "19.1.0",
     "@types/react-dom": "19.1.0",
     "@vitejs/plugin-react": "4.5.2",
+    "@vitest/coverage-v8": "3.2.3",
     "eslint": "^9.16.0",
     "eslint-config-next": "15.4.4",
     "jsdom": "26.1.0",
