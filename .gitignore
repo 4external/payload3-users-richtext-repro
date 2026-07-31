@@ -40,6 +40,12 @@ next-env.d.ts
 
 .env
 
+# local databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
 /media
 
 # Playwright
