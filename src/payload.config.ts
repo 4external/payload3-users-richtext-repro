@@ -11,6 +11,19 @@ import { Media } from './collections/Media'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const requireEnv = (name: string): string => {
+  const value = process.env[name]
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${name}`)
+  }
+  return value
+}
+
+const allowedOrigins =
+  process.env.CORS_ORIGINS?.split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean) ?? []
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -19,14 +32,19 @@ export default buildConfig({
     },
   },
   collections: [Users, Media],
+  cors: allowedOrigins,
+  csrf: allowedOrigins,
   editor: lexicalEditor({}),
-  secret: process.env.PAYLOAD_SECRET || '',
+  graphQL: {
+    disablePlaygroundInProduction: true,
+  },
+  secret: requireEnv('PAYLOAD_SECRET'),
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: sqliteAdapter({
     client: {
-      url: process.env.DATABASE_URI || '',
+      url: requireEnv('DATABASE_URI'),
     },
   }),
   sharp,
